@@ -263,7 +263,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params),
     });
-    const data = await res.json();
+    const rawText = await res.text();
+    let data: any = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      throw new Error(res.ok
+        ? 'The server returned an invalid response.'
+        : `Server returned ${res.status}: ${rawText.slice(0, 160) || 'No response body.'}`);
+    }
     if (!res.ok) throw new Error(data.error || 'Sign in failed.');
     idTokenRef.current = null;
     demoTokenRef.current = data.demoSessionToken;
@@ -318,7 +326,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ role }),
       });
-      const data = await response.json();
+      const rawText = await response.text();
+      let data: any = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(response.ok
+          ? 'The server returned an invalid response.'
+          : `Server returned ${response.status}: ${rawText.slice(0, 160) || 'No response body.'}`);
+      }
       if (!response.ok) {
         throw new Error(data.error || 'Role login failed.');
       }

@@ -8,7 +8,12 @@ export function createApiApp() {
   app.use(express.json({ limit: '5mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'dobato-nepal' });
+    const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+    res.json({
+      status: 'ok',
+      service: 'dobato-nepal',
+      geminiConfigured: Boolean(geminiKey && geminiKey !== 'MY_GEMINI_API_KEY'),
+    });
   });
 
   app.use('/api', apiRouter);
