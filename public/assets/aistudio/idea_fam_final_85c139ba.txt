@@ -1,0 +1,32 @@
+Build a clean, dark-mode-first web/mobile logistics and produce marketplace app for Nepal.
+
+### 1. Core UI/UX (Highest Priority)
+- **Design:** Clean, uncluttered, highly readable interface.
+- **Theme:** Default Dark Mode.
+- **No On-Screen Instructions:** Remove all text instructions/tutorials from screens; replace with a single **Help** button.
+- **Animations:** Smooth truck animation for active deliveries.
+- **AI Simplification:** Use AI to simplify user inputs and summarize trip/produce info.
+
+### 2. Accounts, Database & Auth (Highest Priority)
+- **Roles:** Three account types only — **Seller**, **Operator (Driver)**, and **Customer**. No Admin panel.
+- **Database:** Single unified, interconnected database linking all three roles in real time.
+- **Login & Security:** Fast, frictionless login linked to **OTP verification** for login, pickup, and delivery confirmation.
+- **Operator Verification:** Require Driving License, Nagarikta (citizenship), and Vehicle Number Plate.
+- **Onboarding Incentive:** Built-in reward/referral incentive for new users to join.
+
+### 3. Produce & Hygiene Details
+- **Produce Tags:** Show **Fruit Ripeness Period**, **Cold Storage Availability**, and **Anti-Ripener/Chemical usage** status.
+- **Transfer Hygiene:** Pre-trip verification step confirming hygienic transport conditions.
+
+### 4. Tracking, Communication & Support (Highest Priority)
+- **Approximate Ping Tracking:** Refresh truck location at fixed time intervals (e.g., every few minutes) rather than continuous frame-by-frame GPS, using truck animation to smooth movement between pings.
+- **ETA:** Live Estimated Time of Arrival.
+- **Driver Contact:** Built-in **Text** and **Video Call** options with the driver during trips.
+- **Trust & Support:**
+  - Seller ratings and reviews.
+  - Driver emergency contact button.
+  - Customer care contact.
+  - Large-font contact email placeholder: **HAMRO_EMAIL@EXAMPLE.COM**
+
+### Output Required
+Provide the unified database schema, screen layout, and starter code for the OTP login, interval-ping tracker, and produce listing.
